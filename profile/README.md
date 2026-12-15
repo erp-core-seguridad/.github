@@ -5,7 +5,7 @@
 **Microservicio central de Autenticación, Autorización y Auditoría para el Sistema ERP Distribuido**  
 *Universidad Técnica del Norte (UTN) · Carrera de Software · CSOFT*
 
-[![Repo Backend](https://img.shields.io/badge/📦_seguridad--backend-Go_1.27_%2B_GraphQL_%2B_MongoDB-00ADD8?style=for-the-badge)](https://github.com/erp-core-seguridad/seguridad-backend)
+[![Repo GraphQL](https://img.shields.io/badge/📦_seguridad--graphql-Go_1.27_%2B_GraphQL_%2B_MongoDB-00ADD8?style=for-the-badge)](https://github.com/erp-core-seguridad/seguridad-graphql)
 [![Repo Frontend](https://img.shields.io/badge/🖥️_seguridad--frontend-React_%2B_Vite-61DAFB?style=for-the-badge)](https://github.com/erp-core-seguridad/seguridad-frontend)
 
 ![Go](https://img.shields.io/badge/Backend-Go_1.27-00ADD8?style=flat-square&logo=go&logoColor=white)
@@ -23,7 +23,8 @@
 
 | Repositorio | Descripción | Stack Principal | Puertos Locales |
 | :--- | :--- | :--- | :--- |
-| [**`seguridad-backend`**](https://github.com/erp-core-seguridad/seguridad-backend) | API GraphQL (`HU1`–`HU8`), JWT, Microsoft Auth, gRPC Auditoría (`HU9`), MongoDB, Docker Compose y Contrato de Integración | Go 1.27 · GraphQL · gRPC · MongoDB 7 | `:8080` (HTTP/GraphQL) · `:50051` (gRPC) · `:27017` (Mongo) |
+| [**`seguridad-graphql`**](https://github.com/erp-core-seguridad/seguridad-graphql) | API GraphQL (`HU1`–`HU8`), JWT, Microsoft Auth, MongoDB, Docker Compose y Contrato de Integración | Go 1.27 · GraphQL · MongoDB 7 | `:8080` (HTTP/GraphQL) · `:27017` (Mongo) |
+| **`seguridad-grpc`** *(Sprint 2)* | Microservicio gRPC de Registro de Auditoría (`HU9`) con `API-Key` + `JWT` | Go · gRPC · MongoDB 7 | `:50051` (gRPC) |
 | [**`seguridad-frontend`**](https://github.com/erp-core-seguridad/seguridad-frontend) | Portal administrativo de Usuarios, Roles, Módulos, Funciones, Asignaciones, Login y Reportes | React 18 · Vite 5 · React Router | `:5173` (Dev) · `:80` (Prod/Nginx) |
 
 ---
@@ -34,18 +35,19 @@ El **Módulo de Seguridad** centraliza la gestión de usuarios, roles, módulos,
 
 ```mermaid
 flowchart LR
-    Front["seguridad-frontend\n(React + Vite :5173)"] -->|"GraphQL + JWT"| Back["seguridad-backend\n(Go :8080 / gRPC :50051)"]
+    Front["seguridad-frontend\n(React + Vite :5173)"] -->|"GraphQL + JWT"| Back["seguridad-graphql\n(Go :8080)"]
     Inv["Módulo Inventario\n(.NET / Angular)"] -->|"GraphQL + JWT\n(Login y Permisos)"| Back
     Comp["Módulo Compras\n(.NET / Angular)"] -->|"GraphQL + JWT\n(Login y Permisos)"| Back
     Fact["Módulo Facturación\n(NestJS / React)"] -->|"GraphQL + JWT\n(Login y Permisos)"| Back
     CXC["Módulo CXC\n(NodeJS / Angular)"] -->|"GraphQL + JWT\n(Login y Permisos)"| Back
 
-    Inv -.->|"gRPC + API-Key\n(Auditoría)"| Back
-    Comp -.->|"gRPC + API-Key\n(Auditoría)"| Back
-    Fact -.->|"gRPC + API-Key\n(Auditoría)"| Back
-    CXC -.->|"gRPC + API-Key\n(Auditoría)"| Back
+    Inv -.->|"gRPC + API-Key\n(Auditoría)"| Grpc["seguridad-grpc\n(Go :50051 - Sprint 2)"]
+    Comp -.->|"gRPC + API-Key\n(Auditoría)"| Grpc
+    Fact -.->|"gRPC + API-Key\n(Auditoría)"| Grpc
+    CXC -.->|"gRPC + API-Key\n(Auditoría)"| Grpc
 
     Back --> Mongo[("MongoDB 7\nseguridad_db")]
+    Grpc -.-> Mongo
     Back --> MS["Microsoft Auth\n(@utn.edu.ec)"]
 ```
 
@@ -56,11 +58,11 @@ flowchart LR
 ```bash
 # 1. Crear carpeta de trabajo y clonar ambos repositorios
 mkdir erp-seguridad && cd erp-seguridad
-git clone https://github.com/erp-core-seguridad/seguridad-backend.git
+git clone https://github.com/erp-core-seguridad/seguridad-graphql.git
 git clone https://github.com/erp-core-seguridad/seguridad-frontend.git
 
-# 2. Configurar variables de entorno en backend
-cd seguridad-backend
+# 2. Configurar variables de entorno en backend GraphQL
+cd seguridad-graphql
 cp .env.example .env
 
 # 3. Levantar MongoDB + Backend Go
