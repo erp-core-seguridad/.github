@@ -5,14 +5,26 @@
 **Microservicio central de Autenticación, Autorización y Auditoría para el Sistema ERP Distribuido**  
 *Universidad Técnica del Norte (UTN) · Carrera de Software · CSOFT*
 
-![Go](https://img.shields.io/badge/Backend-Go_1.27-00ADD8?style=for-the-badge&logo=go&logoColor=white)
-![GraphQL](https://img.shields.io/badge/API-GraphQL_%2B_JWT-E10098?style=for-the-badge&logo=graphql&logoColor=white)
-![gRPC](https://img.shields.io/badge/Audit-gRPC_%2B_API--Key-244C5A?style=for-the-badge&logo=google&logoColor=white)
-![React](https://img.shields.io/badge/Frontend-React_%2B_Vite-61DAFB?style=for-the-badge&logo=react&logoColor=black)
-![MongoDB](https://img.shields.io/badge/Database-MongoDB_7-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
-![Docker](https://img.shields.io/badge/Deploy-Docker_%2B_AWS_Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+[![Repo Backend](https://img.shields.io/badge/📦_seguridad--backend-Go_1.27_%2B_GraphQL_%2B_MongoDB-00ADD8?style=for-the-badge)](https://github.com/erp-core-seguridad/seguridad-backend)
+[![Repo Frontend](https://img.shields.io/badge/🖥️_seguridad--frontend-React_%2B_Vite-61DAFB?style=for-the-badge)](https://github.com/erp-core-seguridad/seguridad-frontend)
+
+![Go](https://img.shields.io/badge/Backend-Go_1.27-00ADD8?style=flat-square&logo=go&logoColor=white)
+![GraphQL](https://img.shields.io/badge/API-GraphQL_%2B_JWT-E10098?style=flat-square&logo=graphql&logoColor=white)
+![gRPC](https://img.shields.io/badge/Audit-gRPC_%2B_API--Key-244C5A?style=flat-square&logo=google&logoColor=white)
+![React](https://img.shields.io/badge/Frontend-React_%2B_Vite-61DAFB?style=flat-square&logo=react&logoColor=black)
+![MongoDB](https://img.shields.io/badge/Database-MongoDB_7-47A248?style=flat-square&logo=mongodb&logoColor=white)
+![Docker](https://img.shields.io/badge/Deploy-Docker_%2B_AWS_Ready-2496ED?style=flat-square&logo=docker&logoColor=white)
 
 </div>
+
+---
+
+## 📦 Repositorios de la Organización
+
+| Repositorio | Descripción | Stack Principal | Puertos Locales |
+| :--- | :--- | :--- | :--- |
+| [**`seguridad-backend`**](https://github.com/erp-core-seguridad/seguridad-backend) | API GraphQL (`HU1`–`HU8`), JWT, Microsoft Auth, gRPC Auditoría (`HU9`), MongoDB, Docker Compose y Contrato de Integración | Go 1.27 · GraphQL · gRPC · MongoDB 7 | `:8080` (HTTP/GraphQL) · `:50051` (gRPC) · `:27017` (Mongo) |
+| [**`seguridad-frontend`**](https://github.com/erp-core-seguridad/seguridad-frontend) | Portal administrativo de Usuarios, Roles, Módulos, Funciones, Asignaciones, Login y Reportes | React 18 · Vite 5 · React Router | `:5173` (Dev) · `:80` (Prod/Nginx) |
 
 ---
 
@@ -39,15 +51,6 @@ flowchart LR
 
 ---
 
-## 📦 Repositorios de la Organización
-
-| Repositorio | Descripción | Stack Principal | Puertos Locales |
-| :--- | :--- | :--- | :--- |
-| [**`seguridad-backend`**](https://github.com/erp-core-seguridad/seguridad-backend) | API GraphQL (`HU1`–`HU8`), JWT, Microsoft Auth, gRPC Auditoría (`HU9`), MongoDB, Docker Compose y Contrato de Integración | Go 1.27 · GraphQL · gRPC · MongoDB 7 | `:8080` (HTTP/GraphQL) · `:50051` (gRPC) · `:27017` (Mongo) |
-| [**`seguridad-frontend`**](https://github.com/erp-core-seguridad/seguridad-frontend) | Portal administrativo de Usuarios, Roles, Módulos, Funciones, Asignaciones, Login y Reportes | React 18 · Vite 5 · React Router | `:5173` (Dev) · `:80` (Prod/Nginx) |
-
----
-
 ## 🚀 Arranque Rápido en Local
 
 ```bash
@@ -64,7 +67,7 @@ cp .env.example .env
 docker compose up -d --build
 ```
 
-Para levantar el Frontend en local (mientras se integra en Docker):
+Para levantar el Frontend en local:
 
 ```bash
 cd ../seguridad-frontend
